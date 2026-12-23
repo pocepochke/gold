@@ -311,6 +311,11 @@ footer{color:#6b7383}footer a{color:#a07a12}
 .ct{border-collapse:collapse;width:100%;font-size:13.5px}.ct th,.ct td{padding:6px 6px;border-bottom:1px solid #ece7da;text-align:right;white-space:nowrap}
 .ct th:first-child,.ct td:first-child{text-align:left}.ct th{font:600 11.5px var(--body);color:#7a8291;text-transform:none;letter-spacing:0}.ct{font-size:13px}.ct tr.now td{font-weight:700;background:#fff6dc}
 @media(max-width:700px){.left .win>span:first-child{display:none}.left .win{justify-content:flex-end}.upd{margin-left:6px}}
+#evl{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}#evl[hidden]{display:none}
+#evl button{font:500 12.5px var(--body);color:#3a4352;background:#faf8f1;border:1px solid #e6e1d5;border-radius:999px;padding:3px 10px 3px 4px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+#evl button:hover{background:#fff6dc;border-color:#e0b64a}#evl b{font-weight:700;color:#101a2b}
+#evl i{font:800 11px var(--body);font-style:normal;width:18px;height:18px;border-radius:50%;background:#101a2b;color:#fff;display:inline-grid;place-items:center}
+@media(max-width:700px){#evl{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}}
 @font-face{font-family:"Oswald";src:url("fonts/Oswald.ttf") format("truetype");font-weight:200 700;font-display:swap}
 .pane h4{font:600 12px var(--display);letter-spacing:.14em;text-transform:uppercase;color:#a07a12;margin:18px 0 8px}
 .dl2,.lk{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:14.5px;line-height:1.5}
@@ -332,6 +337,7 @@ footer{color:#6b7383}footer a{color:#a07a12}
  <div class="stepper" id="phc"></div>
  <p id="hint" hidden>☝ Нажмите на любой шаг: график приблизится к нему, а справа появится разбор</p>
  <div class="scroll"><svg id="ch" viewBox="0 0 1000 800"></svg></div><div id="tip"></div>
+ <div id="evl" hidden></div>
  <div class="under"><span class="lb">Под ценой</span><div class="seg" id="tg"></div></div>
  <p class="lg"><span class="lb">Значки</span><span><i style="background:var(--mg)">%</i>залог по золоту</span><span><i style="background:var(--eq)">А</i>обвал акций</span><span><i style="background:var(--fd)">Ф</i>поток в золотых фондах</span><span><i style="background:var(--line2)">З</i>заседание ФРС</span><span><i style="background:var(--surface);color:var(--line2);box-shadow:inset 0 0 0 2px var(--line2)">П</i>протокол ФРС</span></p>
 
@@ -444,11 +450,11 @@ nt("2026-12-09","fed","ФРС подняла ставку до 4,00–4,25% и �
 nt("2026-12-10","ink","Инфляция за ноябрь; рынок на 80% ждёт повышения в январе");
 var BD=[["2026-03-04","eq","А",1,22],["2026-03-05","fd","Ф",1,46],["2026-03-09","eq","А",1,22],["2026-03-18","fd","Ф",-1,22],["2026-06-30","fd","Ф",1,22],["2026-08-21","fd","Ф",1,30],["2026-11-20","eq","А",-1,22]].map(function(b){return {d:dn(b[0]),c:b[1],l:b[2],s:b[3],o:b[4]}});
 MG.forEach(function(m){BD.push({d:m.d,c:"mg",l:"%",s:-1,o:20})});
-var LAB=[["2026-01-29",2,"5 586","end",-12,-2],["2026-02-02",3,"4 423","middle",0,16],["2026-03-02",2,"5 434","start",6,-4],["2026-03-23",3,"4 100","start",8,10],["2026-04-17",2,"4 918","middle",0,-8],["2026-06-30",3,"3 955","middle",0,62],["2026-08-25",2,"4 755","middle",0,-8],["2026-11-25",3,"3 425","middle",0,16],["2026-12-09",2,"3 881","middle",0,-8]];
+var LAB=[["2026-01-29",2,"5 586","end",-12,-2],["2026-02-02",3,"4 423","middle",0,16],["2026-03-02",2,"5 434","start",6,-4],["2026-03-23",3,"4 100","start",8,10],["2026-04-17",2,"4 918","middle",0,-8],["2026-06-30",3,"3 955","start",9,13],["2026-08-25",2,"4 755","middle",0,-8],["2026-11-25",3,"3 425","end",-9,12],["2026-12-09",2,"3 881","middle",0,-8]];
 var ETF=[120,26,-79,45,-16,-76,23,121,67,19,-21.5];
 var FED=[["2025-12-30","П","Протокол декабрьского заседания: большинство за дальнейшее снижение"],["2026-01-28","З","Заседание ФРС: без изменений, двое за снижение"],["2026-02-18","П","Протокол январского: группы равны, часть допускает и повышение"],["2026-03-18","З","Заседание ФРС: без изменений"],["2026-04-08","П","Протокол мартовского: нефть может потребовать повышения"],["2026-04-29","З","Заседание ФРС: без изменений, трое против «мягкой» формулировки"],["2026-05-20","П","Протокол апрельского: большинство за ужесточение, если инфляция не уйдёт"],["2026-06-17","З","Первое заседание Уорша: без изменений"],["2026-07-08","П","Протокол июньского: мнения поровну, немногие за повышение сейчас"],["2026-07-29","З","Заседание ФРС: без изменений, трое голосовали за повышение"],["2026-08-19","П","Протокол июльского: несколько участников за повышение сразу"],["2026-09-16","З","ФРС подняла ставку до 3,75–4,00%"],["2026-10-07","П","Протокол сентябрьского: большинство ждёт ещё одно повышение до конца года"],["2026-10-28","З","Заседание ФРС: без изменений, двое за повышение"],["2026-11-18","П","Протокол октябрьского: почти все за дальнейшие повышения"],["2026-12-09","З","ФРС подняла ставку до 4,00–4,25%"]].map(function(f){return {d:dn(f[0]),k:f[1],t:f[2],iso:f[0]}});
 var FDm={};FED.forEach(function(f){FDm[f.d]=f.t});
-var RYL=[["2026-02-27","end",16],["2026-03-27","start",-8],["2026-07-31","end",-8],["2026-10-05","start",-8]];
+var RYL=[["2026-02-27","end",-8],["2026-03-27","start",-8],["2026-07-31","end",-8],["2026-10-05","start",16]];
 
 var NS="http://www.w3.org/2000/svg",num=function(v){return Math.round(v).toLocaleString("ru-RU").replace(/\u00a0|\u202f/g," ")};
 function dstr(d,y){var dt=new Date(B+d*864e5);return dt.getUTCDate()+" "+MN[dt.getUTCMonth()]+(y?" "+dt.getUTCFullYear():"")}
@@ -527,22 +533,26 @@ function draw(){
  var W=D.filter(function(w){return inn(w[0])}),hi=Math.max.apply(0,W.map(function(w){return w[2]})),lo=Math.min.apply(0,W.map(function(w){return w[3]}));
  var pad=(hi-lo)*0.09;hi+=pad*1.7;lo-=pad*1.5;var one=MODE!="all",pT=70,pB=small?(one?330:270):(one?372:292),y=function(v){return pT+(hi-v)/(hi-lo)*(pB-pT)};
  /* события: считаем строки заранее */
- var evs=EV.filter(function(e){return inn(e.d)&&(!wide||e.f)&&!tiny}),rows=[-1e9,-1e9,-1e9,-1e9],maxr=-1;
- evs.forEach(function(e){e._tx=dstr(e.d)+": "+e.t;var w=e._tx.length*(small?6.6:7.5),ex=x(e.d),r,x0=ex+6;if(x0+w>R)x0=ex-6-w;if(x0<4)x0=4;for(r=0;r<4;r++){if(x0>rows[r]+8)break}if(r>3)r=3;rows[r]=x0+w;e._r=r;e._x0=x0;if(r>maxr)maxr=r});
+ var evs=EV.filter(function(e){return inn(e.d)&&(!wide||e.f)}),rows=[-1e9,-1e9,-1e9,-1e9],maxr=-1;
+ if(true)evs.forEach(function(e){e._r=-1});else evs.forEach(function(e){e._tx=dstr(e.d)+": "+e.t;var w=e._tx.length*(small?6.6:7.5),ex=x(e.d),r,x0=ex+6;if(x0+w>R)x0=ex-6-w;if(x0<4)x0=4;for(r=0;r<4;r++){if(x0>rows[r]+8)break}if(r>3)r=3;rows[r]=x0+w;e._r=r;e._x0=x0;if(r>maxr)maxr=r});
  var top=pB+30+(maxr+1)*17+8,P={};
  (one?[["ry",150],["mg",120],["cot",140],["etf",140]]:[["ry",84],["mg",42],["cot",62],["etf",74]]).forEach(function(q){if(!SHOW[q[0]])return;P[q[0]]={t:top+34,b:top+34+q[1],title:top+16};top=top+34+q[1]+(q[0]=="etf"?16:4)});
  var HB=top+6;s.setAttribute("viewBox","0 0 "+VW+" "+(HB+6));
  var cp=el("clipPath",{id:"c1"},null,defs);el("rect",{x:L,y:34,width:R-L,height:HB-34},null,cp);
  var gb=el("g",{"clip-path":"url(#c1)"});
  PH.forEach(function(p){if(p.b<A||p.a>Z)return;var a=Math.max(p.a,A),b=Math.min(p.b,Z);el("rect",{x:x(a),y:34,width:x(b)-x(a),height:HB-34,fill:"var("+p.c+")",opacity:(sel&&sel!=p.n)?.3:.78},null,gb);
-  var cx=(x(a)+x(b))/2,w=x(b)-x(a);if(w<8)return;var br=w<16?7:w<26?9:12,g=el("g",{"data-ph":p.n});
+  var cx=(x(a)+x(b))/2,w=x(b)-x(a);if(w<8)return;var br=w<16?7:w<26?9:12,g=el("g",{"data-ph":p.n}),tw=p.t.length*7.6,lab=w>tw+2*br+22;if(lab)cx-=(tw+5)/2;
   el("rect",{"class":"hb",x:x(a),y:34,width:w,height:32,fill:"var(--au)",opacity:sel==p.n?.22:0},null,g);
   el("circle",{cx:cx,cy:50,r:br,fill:sel==p.n?"var(--au)":"var(--navy)",stroke:"var(--au)","stroke-width":1.2},null,g);el("text",{x:cx,y:50+(w<16?3.2:4.5),"text-anchor":"middle",style:"fill:"+(sel==p.n?"var(--navy)":"var(--au)")+";font-size:"+(w<16?9:w<26?11:13)+"px;font-weight:700"},p.n,g);
   var tt=el("title",{},"Шаг "+p.n+": "+p.t,g);g.addEventListener("click",function(){pick(p.n)});
-  if(w>p.t.length*8.6+34)el("text",{x:cx+br+5,y:54,"class":"m b"},p.t)});
+  if(lab)el("text",{x:cx+br+5,y:54,"class":"m b"},p.t)});
  var step=(hi-lo)>1400?500:(hi-lo)>700?250:100;for(var v=Math.ceil(lo/step)*step;v<hi;v+=step){el("line",{x1:L,y1:y(v),x2:R,y2:y(v),stroke:"var(--line)"});el("text",{x:L-8,y:y(v)+4,"text-anchor":"end","class":"m"},num(v))}
  el("text",{x:8,y:26,"class":"t b"},"Цена, $ за унцию");
- evs.forEach(function(e){var ex=x(e.d);el("line",{x1:ex,y1:pT,x2:ex,y2:pB+30+e._r*17,stroke:"var(--ink)","stroke-dasharray":"2 4",opacity:.55});el("text",{x:e._x0,y:pB+38+e._r*17,"class":"m b"},e._tx)});
+ var lastc=-99;evs.forEach(function(e,i){if(tiny)return;var ex=x(e.d),cx=Math.max(ex,lastc+16);lastc=cx;el("line",{x1:ex,y1:pT,x2:ex,y2:pB,stroke:"var(--ink)","stroke-dasharray":"2 4",opacity:.4});
+  if(true){el("circle",{cx:cx,cy:pB,r:7.5,fill:"var(--ink)",stroke:"var(--surface)","stroke-width":1.5});el("text",{x:cx,y:pB+3.5,"text-anchor":"middle",style:"fill:var(--surface);font-size:9.5px;font-weight:800"},String.fromCharCode(1072+i))}
+  else{el("path",{d:"M"+ex+" "+pB+"v"+(24+e._r*17),stroke:"var(--ink)","stroke-dasharray":"2 4",opacity:.25,fill:"none"});el("rect",{x:e._x0-3,y:pB+27+e._r*17,width:e._tx.length*(small?6.6:7.5)+2,height:15,fill:"var(--surface)",opacity:.9});el("text",{x:e._x0,y:pB+38+e._r*17,"class":"m b"},e._tx)}});
+ var evl=document.getElementById("evl");evl.innerHTML="";evl.hidden=!evs.length;evs.forEach(function(e,i){var b=document.createElement("button");b.type="button";var k=document.createElement("i");k.textContent=String.fromCharCode(1072+i);if(!tiny)b.appendChild(k);else b.style.paddingLeft="10px";var d=document.createElement("b");d.textContent=dstr(e.d);b.appendChild(d);b.appendChild(document.createTextNode(" "+e.t));
+  b.addEventListener("click",function(){var n=0;PH.forEach(function(p){if(e.d>=p.a&&e.d<p.b)n=p.n});if(n){stop();pick(n)}});evl.appendChild(b)});
  var per=x(1)-x(0),bw=Math.max(1.3,per*0.72);
  W.forEach(function(w){var o=w[1],h=w[2],l=w[3],c=w[4],col=c>=o?"var(--up)":"var(--dn)",cx=x(w[0]);el("line",{x1:cx,y1:y(h),x2:cx,y2:y(l),stroke:col,"stroke-width":per<4?0.9:1.1});el("rect",{x:cx-bw/2,y:y(Math.max(o,c)),width:bw,height:Math.max(1.5,Math.abs(y(o)-y(c))),fill:col,rx:per<4?0:.8})});
  BD.forEach(function(b){if(!inn(b.d)||tiny)return;var w=null;D.forEach(function(q){if(q[0]==b.d)w=q});if(!w)return;var r=wide?7:9.5,px=x(b.d),e0=b.s>0?y(w[3])+2:y(w[2])-2,py=b.s>0?y(w[3])+b.o:y(w[2])-b.o;
@@ -557,14 +567,14 @@ function draw(){
   FED.forEach(function(f){if(!inn(f.d))return;var fx=x(f.d),r=tiny?4:wide?6.5:9;el("line",{x1:fx,y1:q.t-6,x2:fx,y2:q.b,stroke:"var(--line2)","stroke-width":1.2,"stroke-dasharray":f.k=="П"?"3 4":"none",opacity:.7});
    el("circle",{cx:fx,cy:q.t-6,r:r,fill:f.k=="З"?"var(--line2)":"var(--surface)",stroke:"var(--line2)","stroke-width":1.8});el("text",{x:fx,y:q.t-6+(wide?3:4),"text-anchor":"middle",style:"font-size:"+(wide?8:10.5)+"px;font-weight:800;fill:"+(f.k=="З"?"var(--bt)":"var(--line2)")},tiny?"":f.k)});
   var d="";V.forEach(function(r,i){d+=(i?"L":"M")+x(r[0]).toFixed(1)+" "+ry(r[1]).toFixed(1)});el("path",{d:d,fill:"none",stroke:"var(--line2)","stroke-width":2.2});
-  RYL.forEach(function(z){var dd=dn(z[0]);if(!inn(dd))return;var r=RYM[dd];el("circle",{cx:x(dd),cy:ry(r),r:3.5,fill:"var(--line2)",stroke:"var(--surface)","stroke-width":1.5});el("text",{x:x(dd)+(z[1]=="end"?-7:7),y:ry(r)+(z[2]>0?14:-6),"text-anchor":z[1],"class":"m b"},r.toFixed(2).replace(".",",")+"%")});
+  RYL.forEach(function(z){var dd=dn(z[0]);if(!inn(dd))return;var r=RYM[dd];el("circle",{cx:x(dd),cy:ry(r),r:3.5,fill:"var(--line2)",stroke:"var(--surface)","stroke-width":1.5});el("text",{x:x(dd)+(z[1]=="end"?-7:7),y:ry(r)+(z[2]>0?14:-6),"text-anchor":z[1],"class":"m b",style:"paint-order:stroke;stroke:var(--surface);stroke-width:3.5px;stroke-linejoin:round"},r.toFixed(2).replace(".",",")+"%")});
   bottom=q.b}
  if(P.mg){var q=P.mg,my=function(v){return q.b-(v-4)/(9.6-4)*(q.b-q.t)};el("text",{x:8,y:q.title,"class":"t b"},small?"Залог на бирже, %":"Залог на бирже: % от стоимости контракта");
   var g2=el("g",{"clip-path":"url(#c1)"});el("line",{x1:x(0),y1:my(5),x2:x(MG[0].d),y2:my(5),stroke:"var(--mg)","stroke-width":2,"stroke-dasharray":"3 4",opacity:.7},null,g2);
   var md="M"+x(MG[0].d)+" "+my(5);MG.forEach(function(m,i){var nx=i<MG.length-1?MG[i+1].d:END;if(i)md+="V"+my(m.v);md+="H"+x(nx)});el("path",{d:md,fill:"none",stroke:"var(--mg)","stroke-width":2.6},null,g2);
   var lastx=-99;MG.forEach(function(m,i){if(!inn(m.d))return;var g=el("circle",{cx:x(m.d),cy:my(m.v),r:4,fill:"var(--mg)",stroke:"var(--surface)","stroke-width":1.5,style:"pointer-events:auto"});el("title",{},dstr(m.d)+". "+m.t,g);
    var up=i==0||m.v>MG[i-1].v,nxt=i<MG.length-1?x(MG[i+1].d):R,room=nxt-x(m.d);
-   if(room>26||i==MG.length-1){el("text",{x:x(m.d)+6,y:my(m.v)+(up?-6:16),"class":"t b"},m.v+"%")}else if(x(m.d)-lastx>30){el("text",{x:x(m.d)-6,y:my(m.v)-6,"text-anchor":"end","class":"t b"},m.v+"%")}lastx=x(m.d)})}
+   if(room>26||i==MG.length-1){el("text",{x:x(m.d)+6,y:my(m.v)+(up?-6:16),"class":"t b"},m.v+"%")}else if(x(m.d)-lastx>45){el("text",{x:x(m.d)-6,y:my(m.v)-6,"text-anchor":"end","class":"t b"},m.v+"%")}lastx=x(m.d)})}
  if(P.cot){var q=P.cot,cy=function(v){return q.t+(152-v/1000)/(152-85)*(q.b-q.t)};el("text",{x:8,y:q.title,"class":"t b"},small?"Спекулянты, тыс. контрактов":"Спекулянты: ставка на рост, тыс. контрактов");
   [100,120,140].forEach(function(v){el("line",{x1:L,y1:cy(v*1000),x2:R,y2:cy(v*1000),stroke:"var(--line)"});el("text",{x:L-8,y:cy(v*1000)+4,"text-anchor":"end","class":"m"},v)});
   var g3=el("g",{"clip-path":"url(#c1)"}),d="";COT.forEach(function(c,i){d+=(i?"L":"M")+x(c[0]).toFixed(1)+" "+cy(c[1]).toFixed(1)});el("path",{d:d,fill:"none",stroke:"var(--line2)","stroke-width":2.2},null,g3);
@@ -618,7 +628,7 @@ function dfull(d,y){var t=new Date(B+d*864e5);return t.getUTCDate()+" "+MF[t.get
 (function(){var seen=false;try{seen=localStorage.getItem("gold_hint")=="1"}catch(e){}
  if(seen)return;var h=document.getElementById("hint"),b=document.querySelector('#phc button[data-n="1"]');h.hidden=false;if(b)b.classList.add("pulse");
  function off(){h.hidden=true;if(b)b.classList.remove("pulse");try{localStorage.setItem("gold_hint","1")}catch(e){}}
- document.getElementById("phc").addEventListener("click",off);document.getElementById("playbtn").addEventListener("click",off);document.getElementById("brief").addEventListener("click",off);document.addEventListener("keydown",function(e){if(e.key=="ArrowRight")off()})})();
+ document.getElementById("phc").addEventListener("click",off);document.getElementById("playbtn").addEventListener("click",off);document.getElementById("brief").addEventListener("click",off);document.getElementById("evl").addEventListener("click",off);document.addEventListener("keydown",function(e){if(e.key=="ArrowRight")off()})})();
 /* --- словарик --- */
 var GL=[[/реальн(?:ая|ой|ую|ою) доходност[ьи]ю?/i,"Реальная доходность","Сколько приносят 10-летние облигации США сверх инфляции. Чем она выше, тем меньше смысла держать золото: оно дохода не даёт."],
  [/спекулянт[а-яё]*/i,"Спекулянты","Крупные фонды, которые ставят на рост или падение цены через биржевые контракты, а не покупают металл."],
