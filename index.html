@@ -2,6 +2,14 @@
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Золото, 2026: разбор по шагам</title>
 <meta name="claude:search" content="Разбор движения золота за весь 2026 год по дням: рекорд 29 января, срыв, война с Ираном, мартовский обвал, летнее сползание, августовский рывок, повышение ставки ФРС, ноябрьский обвал вместе с акциями. Залог на бирже, спекулянты CFTC, золотые фонды, заседания и протоколы ФРС, реальная доходность">
+<meta name="description" content="Почему золото подешевело на треть: интерактивный разбор 2026 года в одиннадцати шагах от канала «По цепочке».">
+<meta property="og:type" content="website"><meta property="og:url" content="https://pocepochke.github.io/gold/">
+<meta property="og:title" content="Золото 2026: почему оно подешевело на треть">
+<meta property="og:description" content="Интерактивный разбор года в одиннадцати шагах: цена по дням, ФРС, реальная доходность, спекулянты и золотые фонды. Канал «По цепочке».">
+<meta property="og:image" content="https://pocepochke.github.io/gold/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:site_name" content="По цепочке"><meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://pocepochke.github.io/gold/preview.png">
+<meta name="theme-color" content="#0a1424">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -192,12 +200,64 @@ footer{color:#8fa0b8}
 .ov td:last-child{font-size:13.5px}
 @media(min-width:1180px){.app{grid-template-columns:minmax(0,1.5fr) minmax(380px,1fr)}}
 @media(max-width:1179px){.win #hintkb{display:none}}
+
+/* ===== краткий ответ, автопоказ, телефон ===== */
+#ch{min-width:0!important;touch-action:pan-y}
+#brief{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 12px;position:relative;padding-top:20px}
+#brief>.lb{position:absolute;left:0;top:0;color:#8fa0b8}
+#brief button{text-align:left;font:inherit;color:#dfe6f1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:8px 12px 9px 44px;position:relative;cursor:pointer;transition:background .15s,border-color .15s}
+#brief button:hover{background:rgba(255,255,255,.09);border-color:rgba(243,184,52,.6)}
+#brief i{position:absolute;left:11px;top:11px;font:700 13px var(--display);font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--au);color:#0c182b}
+#brief b{display:block;font:600 15.5px/1.2 var(--display);text-transform:uppercase;letter-spacing:.02em;color:#fff;margin:0 0 3px}
+#brief span{display:block;font-size:12.5px;line-height:1.35;color:#a9b6c9}
+.left,.right{min-width:0}
+#playbtn{font:600 12.5px var(--body);letter-spacing:0;text-transform:none;color:#0c182b;background:var(--au);border:0;border-radius:999px;padding:5px 12px;cursor:pointer}
+#playbtn{white-space:nowrap;flex:none}
+#playbtn:hover{background:#ffd062}#playbtn[aria-pressed="true"]{background:#fff}
+#playbar{height:3px;width:0;background:var(--au)}
+.win{align-items:center}
+@media(max-width:1179px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .wrap{padding:10px 10px 30px}
+ #brief{grid-template-columns:1fr 1fr}
+ .left{position:sticky;top:0;z-index:5}
+ .left{position:static}
+}
+@media(max-width:700px){
+ h1{font-size:25px}.drop{font-size:19px;padding:6px 10px}.top{gap:8px 12px}
+ .tgbtn{margin-left:0;font-size:13px;padding:7px 12px}
+ .lead{font-size:13.5px}
+ #brief{grid-template-columns:1fr;gap:7px}
+ #brief span{display:none}#brief button{padding:9px 12px 9px 42px}#brief b{margin:0;font-size:14.5px}#brief i{top:7px}
+ .card{border-radius:12px}.in{padding:10px 8px 12px}.win{font-size:11px;letter-spacing:.08em;padding:8px 10px}
+ .stepper{flex-wrap:nowrap;overflow-x:auto;margin:0 -8px 8px;padding:0 8px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .stepper::-webkit-scrollbar{display:none}.stepper button{flex:none}
+ .scroll{overflow:visible}
+ .under{gap:6px}.seg{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}.seg button{flex:none;padding:7px 10px}
+ .left .lg{display:none}
+ #ch .t{font-size:13px}#ch .m{font-size:11.5px}
+ #tip{max-width:none;font-size:13px}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tabs button{flex:none;padding:9px 9px}
+ .right .in{padding:4px 12px 14px}.right{font-size:15px}
+ .sthead .n{min-width:44px;height:44px;font-size:22px}.sthead h3{font-size:21px}
+ .mvbig{font-size:16.5px}
+ .right table{font-size:13.5px}.right .scroll{overflow-x:auto}
+ .ov td:last-child{font-size:12.5px}
+ footer{font-size:12px}
+}
+@font-face{font-family:"Oswald";src:url("fonts/Oswald.ttf") format("truetype");font-weight:200 700;font-display:swap}
 </style></head><body><div class="wrap">
 <p class="brand"><i></i><span><a href="https://t.me/pocepochke" target="_blank" rel="noopener">По цепочке · <u>@pocepochke</u></a></span></p>
 <div class="top"><h1>Золото <em>2026</em>: что случилось</h1><span class="drop">−35%</span><a class="tgbtn" href="https://t.me/pocepochke" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.100-8.200c.4-.4-.1-.5-.6-.2L7.200 13.100 2.400 11.600c-1-.3-1-1 .2-1.500l18-6.900c.9-.3 1.600.2 1.300 1.100z"/></svg>Telegram-канал</a></div>
-<p class="lead">От рекорда 29 января до 22 декабря. Год разрезан на одиннадцать шагов. Выберите шаг, и график приблизится к нему, а справа появится разбор. <small>Не является инвестиционной рекомендацией.</small></p>
+<p class="lead">От рекорда 29 января до 22 декабря. Год разрезан на одиннадцать шагов. Выберите шаг, и график приблизится к нему, а рядом появится разбор. <small>Не является инвестиционной рекомендацией.</small></p>
+<div id="brief"><span class="lb">Коротко: четыре причины</span>
+<button type="button" data-n="2"><i>1</i><b>Январь: перегрев</b><span>Рекорд держался на ставках в долг. Новость о новом главе ФРС и рост залога: −10,8% за день.</span></button>
+<button type="button" data-n="5"><i>2</i><b>Март: война, золото продают</b><span>Акции падают, золото продают как самое ликвидное. Из фондов рекордный отток.</span></button>
+<button type="button" data-n="9"><i>3</i><b>Лето–осень: деньги дорожают</b><span>Реальная доходность с 1,9% до 2,9%, ФРС дважды поднимает ставку. Золото сползает месяцами.</span></button>
+<button type="button" data-n="10"><i>4</i><b>Ноябрь: обвал с акциями</b><span>Рухнули акции компаний ИИ. Золото −9% за неделю, хотя доходность падала.</span></button>
+</div>
 <div class="app">
-<div class="left"><div class="card"><div class="win">Золото · цена по дням<span id="hintkb">← → листать шаги</span></div><div class="in">
+<div class="left"><div class="card"><div class="win"><span>Золото · цена по дням</span><button type="button" id="playbtn" aria-pressed="false">▶ Показать по шагам</button></div><div id="playbar"></div><div class="in">
  <div class="stepper" id="phc"></div>
  <div class="scroll"><svg id="ch" viewBox="0 0 1000 800"></svg></div><div id="tip"></div>
  <div class="under"><span class="lb">Под ценой</span><div class="seg" id="tg"></div></div>
@@ -293,7 +353,7 @@ var RYL=[["2026-02-27","end",16],["2026-03-27","start",-8],["2026-07-31","end",-
 var NS="http://www.w3.org/2000/svg",num=function(v){return Math.round(v).toLocaleString("ru-RU").replace(/\u00a0|\u202f/g," ")};
 function dstr(d,y){var dt=new Date(B+d*864e5);return dt.getUTCDate()+" "+MN[dt.getUTCMonth()]+(y?" "+dt.getUTCFullYear():"")}
 function months(a,b){var o=[],y=2025,m=11;while(true){var d=Math.round((Date.UTC(y,m,1)-B)/864e5);if(d>b)break;if(d>=a)o.push([d,m,y]);m++;if(m>11){m=0;y++}}return o}
-var L=70,R=985,sel=0,dom=DOM.all,cur="all",SHOW={ry:1,mg:0,cot:0,etf:0},MODE="ry",RYM={};RY.forEach(function(r){RYM[r[0]]=r[1]});
+var L=70,R=985,VW=1000,small=false,sel=0,dom=DOM.all,cur="all",SHOW={ry:1,mg:0,cot:0,etf:0},MODE="ry",RYM={};RY.forEach(function(r){RYM[r[0]]=r[1]});
 var ST=[
 {n:1,c:"--gold",t:"Разгон",d:"январь, до 29-го",mv:"с 4 368 до 5 586: +28% за четыре недели",up:1,
  r:[["Что случилось","Страх войны США с Ираном, слабый доллар, ожидание снижения ставки. Покупали все сразу."],
@@ -361,17 +421,17 @@ var ST=[
     ["Что впереди","30 декабря выйдет протокол декабрьского заседания, в середине января — инфляция за декабрь. Ближайшее заседание ФРС в конце января."]]}
 ];
 function draw(){
- var s=document.getElementById("ch");s.innerHTML="";var A=dom[0],Z=dom[1],wide=(Z-A)>200,x=function(d){return L+(d-A)/(Z-A)*(R-L)},inn=function(d){return d>=A&&d<=Z};
+ var s=document.getElementById("ch");s.innerHTML="";var cw=s.parentNode.clientWidth||1000;small=cw<700;VW=small?Math.round(cw/0.96):1000;L=small?42:70;R=VW-(small?6:15);var A=dom[0],Z=dom[1],wide=(Z-A)>200,tiny=small&&wide,x=function(d){return L+(d-A)/(Z-A)*(R-L)},inn=function(d){return d>=A&&d<=Z};
  var defs=document.createElementNS(NS,"defs");s.appendChild(defs);
  function el(n,a,t,par){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;(par||s).appendChild(e);return e}
  var W=D.filter(function(w){return inn(w[0])}),hi=Math.max.apply(0,W.map(function(w){return w[2]})),lo=Math.min.apply(0,W.map(function(w){return w[3]}));
- var pad=(hi-lo)*0.09;hi+=pad*1.7;lo-=pad*1.5;var one=MODE!="all",pT=70,pB=one?372:292,y=function(v){return pT+(hi-v)/(hi-lo)*(pB-pT)};
+ var pad=(hi-lo)*0.09;hi+=pad*1.7;lo-=pad*1.5;var one=MODE!="all",pT=70,pB=small?(one?330:270):(one?372:292),y=function(v){return pT+(hi-v)/(hi-lo)*(pB-pT)};
  /* события: считаем строки заранее */
- var evs=EV.filter(function(e){return inn(e.d)&&(!wide||e.f)}),rows=[-1e9,-1e9,-1e9,-1e9],maxr=-1;
- evs.forEach(function(e){e._tx=dstr(e.d)+": "+e.t;var w=e._tx.length*7.5,ex=x(e.d),r,end=ex+6+w>R;for(r=0;r<4;r++){if(end?(ex-6-w>rows[r]+8):(ex+6>rows[r]+8))break}if(r>3)r=3;rows[r]=end?ex:ex+6+w;e._r=r;e._end=end;if(r>maxr)maxr=r});
+ var evs=EV.filter(function(e){return inn(e.d)&&(!wide||e.f)&&!tiny}),rows=[-1e9,-1e9,-1e9,-1e9],maxr=-1;
+ evs.forEach(function(e){e._tx=dstr(e.d)+": "+e.t;var w=e._tx.length*(small?6.6:7.5),ex=x(e.d),r,x0=ex+6;if(x0+w>R)x0=ex-6-w;if(x0<4)x0=4;for(r=0;r<4;r++){if(x0>rows[r]+8)break}if(r>3)r=3;rows[r]=x0+w;e._r=r;e._x0=x0;if(r>maxr)maxr=r});
  var top=pB+30+(maxr+1)*17+8,P={};
  (one?[["ry",150],["mg",120],["cot",140],["etf",140]]:[["ry",84],["mg",42],["cot",62],["etf",74]]).forEach(function(q){if(!SHOW[q[0]])return;P[q[0]]={t:top+34,b:top+34+q[1],title:top+16};top=top+34+q[1]+(q[0]=="etf"?16:4)});
- var HB=top+6;s.setAttribute("viewBox","0 0 1000 "+(HB+6));
+ var HB=top+6;s.setAttribute("viewBox","0 0 "+VW+" "+(HB+6));
  var cp=el("clipPath",{id:"c1"},null,defs);el("rect",{x:L,y:34,width:R-L,height:HB-34},null,cp);
  var gb=el("g",{"clip-path":"url(#c1)"});
  PH.forEach(function(p){if(p.b<A||p.a>Z)return;var a=Math.max(p.a,A),b=Math.min(p.b,Z);el("rect",{x:x(a),y:34,width:x(b)-x(a),height:HB-34,fill:"var("+p.c+")",opacity:(sel&&sel!=p.n)?.3:.78},null,gb);
@@ -382,35 +442,35 @@ function draw(){
   if(w>p.t.length*8.6+34)el("text",{x:cx+br+5,y:54,"class":"m b"},p.t)});
  var step=(hi-lo)>1400?500:(hi-lo)>700?250:100;for(var v=Math.ceil(lo/step)*step;v<hi;v+=step){el("line",{x1:L,y1:y(v),x2:R,y2:y(v),stroke:"var(--line)"});el("text",{x:L-8,y:y(v)+4,"text-anchor":"end","class":"m"},num(v))}
  el("text",{x:8,y:26,"class":"t b"},"Цена, $ за унцию");
- evs.forEach(function(e){var ex=x(e.d);el("line",{x1:ex,y1:pT,x2:ex,y2:pB+30+e._r*17,stroke:"var(--ink)","stroke-dasharray":"2 4",opacity:.55});el("text",{x:e._end?ex-6:ex+6,y:pB+38+e._r*17,"text-anchor":e._end?"end":"start","class":"m b"},e._tx)});
+ evs.forEach(function(e){var ex=x(e.d);el("line",{x1:ex,y1:pT,x2:ex,y2:pB+30+e._r*17,stroke:"var(--ink)","stroke-dasharray":"2 4",opacity:.55});el("text",{x:e._x0,y:pB+38+e._r*17,"class":"m b"},e._tx)});
  var per=x(1)-x(0),bw=Math.max(1.3,per*0.72);
  W.forEach(function(w){var o=w[1],h=w[2],l=w[3],c=w[4],col=c>=o?"var(--up)":"var(--dn)",cx=x(w[0]);el("line",{x1:cx,y1:y(h),x2:cx,y2:y(l),stroke:col,"stroke-width":per<4?0.9:1.1});el("rect",{x:cx-bw/2,y:y(Math.max(o,c)),width:bw,height:Math.max(1.5,Math.abs(y(o)-y(c))),fill:col,rx:per<4?0:.8})});
- BD.forEach(function(b){if(!inn(b.d))return;var w=null;D.forEach(function(q){if(q[0]==b.d)w=q});if(!w)return;var r=wide?7:9.5,px=x(b.d),e0=b.s>0?y(w[3])+2:y(w[2])-2,py=b.s>0?y(w[3])+b.o:y(w[2])-b.o;
+ BD.forEach(function(b){if(!inn(b.d)||tiny)return;var w=null;D.forEach(function(q){if(q[0]==b.d)w=q});if(!w)return;var r=wide?7:9.5,px=x(b.d),e0=b.s>0?y(w[3])+2:y(w[2])-2,py=b.s>0?y(w[3])+b.o:y(w[2])-b.o;
   el("line",{x1:px,y1:e0,x2:px,y2:py,stroke:"var(--"+b.c+")","stroke-width":1.5});el("circle",{cx:px,cy:py,r:r,fill:"var(--"+b.c+")",stroke:"var(--surface)","stroke-width":wide?1.5:2});
   el("text",{x:px,y:py+(wide?3.2:4),"text-anchor":"middle",style:"fill:#0c182b;font-size:"+(wide?8.5:11)+"px;font-weight:800"},b.l)});
- LAB.forEach(function(q){var d=dn(q[0]);if(!inn(d))return;var w=null;D.forEach(function(k){if(k[0]==d)w=k});el("text",{x:x(d)+q[4],y:y(w[q[1]])+q[5],"text-anchor":q[3],"class":"t b"},q[2])});
- var ms=months(A,Z);ms.forEach(function(m,i){el("line",{x1:x(m[0]),y1:pB,x2:x(m[0]),y2:pB+6,stroke:"var(--muted)"});if(x(m[0])<R-30)el("text",{x:x(m[0])+5,y:pB+18,"class":"m"},MS[m[1]]+((m[1]==0||i==0)?" "+m[2]:""))});
+ LAB.forEach(function(q){var d=dn(q[0]);if(!inn(d))return;if(tiny&&q[2]!="5 586"&&q[2]!="3 425")return;var w=null;D.forEach(function(k){if(k[0]==d)w=k});el("text",{x:x(d)+q[4],y:y(w[q[1]])+q[5],"text-anchor":q[3],"class":"t b"},q[2])});
+ var ms=months(A,Z),lastm=-99;ms.forEach(function(m,i){el("line",{x1:x(m[0]),y1:pB,x2:x(m[0]),y2:pB+6,stroke:"var(--muted)"});if(x(m[0])<R-30&&x(m[0])-lastm>(small?44:30)&&(lastm=x(m[0])+((m[1]==0||i==0)?28:0),true))el("text",{x:x(m[0])+5,y:pB+18,"class":"m"},MS[m[1]]+((m[1]==0||i==0)?" "+m[2]:""))});
  var bottom=pB;
  if(P.ry){var q=P.ry,V=RY.filter(function(r){return inn(r[0])}),rh=Math.ceil(Math.max.apply(0,V.map(function(r){return r[1]}))*10+0.3)/10,rl=Math.floor(Math.min.apply(0,V.map(function(r){return r[1]}))*10-0.3)/10,ry=function(v){return q.t+(rh-v)/(rh-rl)*(q.b-q.t)};
-  el("text",{x:8,y:q.title,"class":"t b"},"Реальная доходность 10-летних облигаций США, %  ·  заседания и протоколы ФРС");
+  el("text",{x:8,y:q.title,"class":"t b"},small?"Реальная доходность, % · ФРС":"Реальная доходность 10-летних облигаций США, %  ·  заседания и протоколы ФРС");
   var rs=(rh-rl)>0.85?0.4:(rh-rl)>0.45?0.2:0.1;for(var k=Math.ceil(rl*10/(rs*10))*rs*10;k<rh*10-0.01;k+=rs*10){var t=k/10;if(t<=rl+0.01)continue;el("line",{x1:L,y1:ry(t),x2:R,y2:ry(t),stroke:"var(--line)"});el("text",{x:L-8,y:ry(t)+4,"text-anchor":"end","class":"m"},t.toFixed(1).replace(".",","))}
-  FED.forEach(function(f){if(!inn(f.d))return;var fx=x(f.d),r=wide?6.5:9;el("line",{x1:fx,y1:q.t-6,x2:fx,y2:q.b,stroke:"var(--line2)","stroke-width":1.2,"stroke-dasharray":f.k=="П"?"3 4":"none",opacity:.7});
-   el("circle",{cx:fx,cy:q.t-6,r:r,fill:f.k=="З"?"var(--line2)":"var(--surface)",stroke:"var(--line2)","stroke-width":1.8});el("text",{x:fx,y:q.t-6+(wide?3:4),"text-anchor":"middle",style:"font-size:"+(wide?8:10.5)+"px;font-weight:800;fill:"+(f.k=="З"?"#0c182b":"var(--line2)")},f.k)});
+  FED.forEach(function(f){if(!inn(f.d))return;var fx=x(f.d),r=tiny?4:wide?6.5:9;el("line",{x1:fx,y1:q.t-6,x2:fx,y2:q.b,stroke:"var(--line2)","stroke-width":1.2,"stroke-dasharray":f.k=="П"?"3 4":"none",opacity:.7});
+   el("circle",{cx:fx,cy:q.t-6,r:r,fill:f.k=="З"?"var(--line2)":"var(--surface)",stroke:"var(--line2)","stroke-width":1.8});el("text",{x:fx,y:q.t-6+(wide?3:4),"text-anchor":"middle",style:"font-size:"+(wide?8:10.5)+"px;font-weight:800;fill:"+(f.k=="З"?"#0c182b":"var(--line2)")},tiny?"":f.k)});
   var d="";V.forEach(function(r,i){d+=(i?"L":"M")+x(r[0]).toFixed(1)+" "+ry(r[1]).toFixed(1)});el("path",{d:d,fill:"none",stroke:"var(--line2)","stroke-width":2.2});
   RYL.forEach(function(z){var dd=dn(z[0]);if(!inn(dd))return;var r=RYM[dd];el("circle",{cx:x(dd),cy:ry(r),r:3.5,fill:"var(--line2)",stroke:"var(--surface)","stroke-width":1.5});el("text",{x:x(dd)+(z[1]=="end"?-7:7),y:ry(r)+(z[2]>0?14:-6),"text-anchor":z[1],"class":"m b"},r.toFixed(2).replace(".",",")+"%")});
   bottom=q.b}
- if(P.mg){var q=P.mg,my=function(v){return q.b-(v-4)/(9.6-4)*(q.b-q.t)};el("text",{x:8,y:q.title,"class":"t b"},"Залог на бирже: % от стоимости контракта");
+ if(P.mg){var q=P.mg,my=function(v){return q.b-(v-4)/(9.6-4)*(q.b-q.t)};el("text",{x:8,y:q.title,"class":"t b"},small?"Залог на бирже, %":"Залог на бирже: % от стоимости контракта");
   var g2=el("g",{"clip-path":"url(#c1)"});el("line",{x1:x(0),y1:my(5),x2:x(MG[0].d),y2:my(5),stroke:"var(--mg)","stroke-width":2,"stroke-dasharray":"3 4",opacity:.7},null,g2);
   var md="M"+x(MG[0].d)+" "+my(5);MG.forEach(function(m,i){var nx=i<MG.length-1?MG[i+1].d:END;if(i)md+="V"+my(m.v);md+="H"+x(nx)});el("path",{d:md,fill:"none",stroke:"var(--mg)","stroke-width":2.6},null,g2);
   var lastx=-99;MG.forEach(function(m,i){if(!inn(m.d))return;var g=el("circle",{cx:x(m.d),cy:my(m.v),r:4,fill:"var(--mg)",stroke:"var(--surface)","stroke-width":1.5,style:"pointer-events:auto"});el("title",{},dstr(m.d)+". "+m.t,g);
    var up=i==0||m.v>MG[i-1].v,nxt=i<MG.length-1?x(MG[i+1].d):R,room=nxt-x(m.d);
    if(room>26||i==MG.length-1){el("text",{x:x(m.d)+6,y:my(m.v)+(up?-6:16),"class":"t b"},m.v+"%")}else if(x(m.d)-lastx>30){el("text",{x:x(m.d)-6,y:my(m.v)-6,"text-anchor":"end","class":"t b"},m.v+"%")}lastx=x(m.d)})}
- if(P.cot){var q=P.cot,cy=function(v){return q.t+(152-v/1000)/(152-85)*(q.b-q.t)};el("text",{x:8,y:q.title,"class":"t b"},"Спекулянты: ставка на рост, тыс. контрактов");
+ if(P.cot){var q=P.cot,cy=function(v){return q.t+(152-v/1000)/(152-85)*(q.b-q.t)};el("text",{x:8,y:q.title,"class":"t b"},small?"Спекулянты, тыс. контрактов":"Спекулянты: ставка на рост, тыс. контрактов");
   [100,120,140].forEach(function(v){el("line",{x1:L,y1:cy(v*1000),x2:R,y2:cy(v*1000),stroke:"var(--line)"});el("text",{x:L-8,y:cy(v*1000)+4,"text-anchor":"end","class":"m"},v)});
   var g3=el("g",{"clip-path":"url(#c1)"}),d="";COT.forEach(function(c,i){d+=(i?"L":"M")+x(c[0]).toFixed(1)+" "+cy(c[1]).toFixed(1)});el("path",{d:d,fill:"none",stroke:"var(--line2)","stroke-width":2.2},null,g3);
   COT.forEach(function(c){if(!inn(c[0]))return;var g=el("circle",{cx:x(c[0]),cy:cy(c[1]),r:wide?2.2:3.5,fill:"var(--line2)",stroke:"var(--surface)","stroke-width":1,style:"pointer-events:auto"});el("title",{},c[2]+": "+num(c[1])+" контрактов · "+c[4]+" т · "+String(c[3]).replace(".",",")+" млрд $",g)});
   [["20 янв 2026",-8,"end"],["3 фев 2026",16,"start"],["17 мар 2026",-8,"start"],["24 мар 2026",16,"start"],["5 мая 2026",16,"start"],["25 авг 2026",-8,"middle"],["1 дек 2026",16,"end"],["14 дек 2026",-8,"middle"]].forEach(function(z){COT.forEach(function(c){if(c[2]==z[0]&&inn(c[0])){if(wide&&(z[0]=="17 мар 2026"||z[0]=="24 мар 2026"))return;el("text",{x:x(c[0])+(z[2]=="end"?-6:z[2]=="start"?6:0),y:cy(c[1])+z[1],"text-anchor":z[2],"class":"m b"},Math.round(c[1]/1000))}})})}
- if(P.etf){var q=P.etf,e0=q.t+(one?70:38),es=one?0.45:0.25;el("text",{x:8,y:q.title,"class":"t b"},"Золотые фонды: приток и отток за месяц, тонн");el("line",{x1:L,y1:e0,x2:R,y2:e0,stroke:"var(--muted)"});var g4=el("g",{"clip-path":"url(#c1)"});
+ if(P.etf){var q=P.etf,e0=q.t+(one?70:38),es=one?0.45:0.25;el("text",{x:8,y:q.title,"class":"t b"},small?"Золотые фонды, тонн за месяц":"Золотые фонды: приток и отток за месяц, тонн");el("line",{x1:L,y1:e0,x2:R,y2:e0,stroke:"var(--muted)"});var g4=el("g",{"clip-path":"url(#c1)"});
   for(var m=0;m<12;m++){var a=Math.round((Date.UTC(2026,m,1)-B)/864e5),b=Math.round((Date.UTC(2026,m+1,1)-B)/864e5);if(b<A||a>Z)continue;var xa=x(a)+2,xb=x(b)-2,mid=(Math.max(xa,L)+Math.min(xb,R))/2;
    if(m==11){el("text",{x:mid,y:e0-8,"text-anchor":"middle","class":"m"},wide?"нет":"ещё нет данных");continue}
    var v=ETF[m],h=Math.abs(v)*es,pos=v>0;el("rect",{x:xa,y:pos?e0-h:e0,width:xb-xa,height:h,fill:pos?"var(--up)":"var(--dn)",rx:3,opacity:.85},null,g4);
@@ -418,13 +478,14 @@ function draw(){
  /* наведение */
  var tip=document.getElementById("tip"),card=s.closest(".card"),curl=el("line",{x1:0,y1:pT,x2:0,y2:bottom,stroke:"var(--ink)","stroke-width":1,opacity:0});
  var hit=el("rect",{x:L,y:pT,width:R-L,height:bottom-pT,fill:"transparent",style:"pointer-events:all"});
- function mv(e){var b=s.getBoundingClientRect(),vx=(e.clientX-b.left)/b.width*1000,dd=A+(vx-L)/(R-L)*(Z-A),best=W[0];W.forEach(function(w){if(Math.abs(w[0]-dd)<Math.abs(best[0]-dd))best=w});
+ function mv(e){var b=s.getBoundingClientRect(),vx=(e.clientX-b.left)/b.width*VW,dd=A+(vx-L)/(R-L)*(Z-A),best=W[0];W.forEach(function(w){if(Math.abs(w[0]-dd)<Math.abs(best[0]-dd))best=w});
   curl.setAttribute("x1",x(best[0]));curl.setAttribute("x2",x(best[0]));curl.setAttribute("opacity",.35);
   var ns=(NT[best[0]]||[]).slice();if(FDm[best[0]]&&!ns.some(function(n){return n[0]=="fed"}))ns.push(["fed",FDm[best[0]]]);
   tip.innerHTML="<b>"+dstr(best[0],1)+"</b><br>закрытие "+num(best[4])+(RYM[best[0]]!=null?"<br>реальная доходность "+RYM[best[0]].toFixed(2).replace(".",",")+"%":"")+ns.map(function(n){return "<br><span class=\"mgt\"><i style=\"background:var(--"+(n[0]=="fed"?"line2":n[0]=="ink"?"muted":n[0])+")\"></i>"+n[1]+"</span>"}).join("");
-  tip.style.display="block";var r=card.getBoundingClientRect(),lx=e.clientX-r.left+16;if(lx+tip.offsetWidth>r.width-6)lx=e.clientX-r.left-tip.offsetWidth-16;tip.style.left=Math.max(6,lx)+"px";var ty=e.clientY-r.top+18;if(ty+tip.offsetHeight>r.height-6)ty=e.clientY-r.top-tip.offsetHeight-14;tip.style.top=Math.max(6,ty)+"px"}
- hit.addEventListener("pointermove",mv);hit.addEventListener("pointerdown",mv);hit.addEventListener("pointerleave",function(){tip.style.display="none";curl.setAttribute("opacity",0)});
+  tip.style.display="block";var r=card.getBoundingClientRect();if(small){tip.style.left="8px";tip.style.right="8px";tip.style.top=(b.top-r.top+b.height*(pB+8)/(HB+6))+"px";return}tip.style.right="auto";var lx=e.clientX-r.left+16;if(lx+tip.offsetWidth>r.width-6)lx=e.clientX-r.left-tip.offsetWidth-16;tip.style.left=Math.max(6,lx)+"px";var ty=e.clientY-r.top+18;if(ty+tip.offsetHeight>r.height-6)ty=e.clientY-r.top-tip.offsetHeight-14;tip.style.top=Math.max(6,ty)+"px"}
+ hit.addEventListener("pointermove",mv);hit.addEventListener("pointerdown",mv);hit.addEventListener("pointerleave",function(e){if(e.pointerType=="touch")return;tip.style.display="none";curl.setAttribute("opacity",0)});
 }
+document.addEventListener("pointerdown",function(e){if(e.pointerType=="touch"&&!e.target.closest("#ch"))document.getElementById("tip").style.display="none"});
 /* правая панель */
 var TABS=[["step","Шаги"],["fed","ФРС"],["his","История"],["con","Вывод"],["src","Данные"]],tab="step";
 function showTab(k){tab=k;TABS.forEach(function(t){document.getElementById("p-"+t[0]).classList.toggle("on",t[0]==k)});document.querySelectorAll("#tabs button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.k==k?"true":"false")})}
@@ -434,13 +495,22 @@ function stepPane(){var box=document.getElementById("p-step");
  var p=ST[sel-1];box.innerHTML='<div class="nav"><button type="button" data-a="-1"'+(sel==1?" disabled":"")+'>← Назад</button><b>шаг '+sel+' из 11</b><button type="button" data-a="1"'+(sel==11?" disabled":"")+'>Дальше →</button></div><div class="sthead"><span class="n">'+p.n+'</span><div><h3>'+p.t+'</h3><p>'+p.d+'</p></div></div><p class="mvbig '+(p.up?"up":"dn")+'">'+p.mv+'</p><dl class="rows">'+p.r.map(function(r){return "<div><dt>"+r[0]+"</dt><dd>"+r[1]+"</dd></div>"}).join("")+'</dl><div class="nav" style="margin:18px 0 0"><button type="button" data-a="-1"'+(sel==1?" disabled":"")+'>← Назад</button><button type="button" data-a="0">Все шаги</button><button type="button" data-a="1"'+(sel==11?" disabled":"")+'>Дальше →</button></div>';
  box.querySelectorAll(".nav button").forEach(function(b){b.addEventListener("click",function(){var a=+b.dataset.a;if(a==0)pick(0);else pick(sel+a)})})}
 function chips(){document.querySelectorAll("#phc button").forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.n==sel?"true":"false")})}
-function pick(n){n=Math.max(0,Math.min(11,n));sel=n;if(n){var p=PH[n-1],w=p.b-p.a,m=Math.max(14,w*0.35);dom=[Math.max(0,p.a-m),Math.min(END,p.b+m)];showTab("step")}else{dom=DOM.all}draw();stepPane();chips()}
+function pick(n){n=Math.max(0,Math.min(11,n));sel=n;if(n){var p=PH[n-1],w=p.b-p.a,m=Math.max(14,w*0.35);dom=[Math.max(0,p.a-m),Math.min(END,p.b+m)];showTab("step")}else{dom=DOM.all}draw();stepPane();chips();var cb=document.querySelector('#phc button[aria-pressed="true"]');if(cb&&cb.parentNode.scrollWidth>cb.parentNode.clientWidth)cb.parentNode.scrollTo({left:cb.offsetLeft-cb.parentNode.clientWidth/2+cb.offsetWidth/2,behavior:"smooth"})}
 (function(){var box=document.getElementById("phc"),b=document.createElement("button");b.type="button";b.className="all";b.textContent="Весь год";b.dataset.n=0;b.addEventListener("click",function(){pick(0)});box.appendChild(b);
  ST.forEach(function(p){var b=document.createElement("button");b.type="button";b.className=p.up?"u":"d";b.innerHTML="<i>"+p.n+"</i>"+PH[p.n-1].t;b.dataset.n=p.n;b.title=p.d+": "+p.mv;b.addEventListener("click",function(){pick(p.n)});box.appendChild(b)})})();
 [["ry","Реальная доходность и ФРС"],["cot","Спекулянты"],["mg","Залог"],["etf","Фонды"],["all","Всё сразу"]].forEach(function(q){var b=document.createElement("button");b.type="button";b.textContent=q[1];b.dataset.k=q[0];b.setAttribute("aria-pressed",q[0]==MODE?"true":"false");
  b.addEventListener("click",function(){MODE=q[0];["ry","mg","cot","etf"].forEach(function(k){SHOW[k]=(MODE=="all"||MODE==k)?1:0});document.querySelectorAll("#tg button").forEach(function(z){z.setAttribute("aria-pressed",z.dataset.k==MODE?"true":"false")});draw()});document.getElementById("tg").appendChild(b)});
-document.addEventListener("keydown",function(e){if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key=="ArrowRight"){pick(sel+1);e.preventDefault()}else if(e.key=="ArrowLeft"){pick(sel-1);e.preventDefault()}else if(e.key=="Escape"){pick(0)}});
+document.addEventListener("keydown",function(e){if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key=="ArrowRight"){stop();pick(sel+1);e.preventDefault()}else if(e.key=="ArrowLeft"){stop();pick(sel-1);e.preventDefault()}else if(e.key=="Escape"){pick(0)}});
 TABS.forEach(function(t){var b=document.createElement("button");b.type="button";b.setAttribute("role","tab");b.textContent=t[1];b.dataset.k=t[0];b.addEventListener("click",function(){showTab(t[0])});document.getElementById("tabs").appendChild(b)});
 showTab("step");draw();stepPane();chips();
+var lastW=0;if(window.ResizeObserver)new ResizeObserver(function(){var w=document.getElementById("ch").parentNode.clientWidth;if(Math.abs(w-lastW)>8){lastW=w;draw()}}).observe(document.getElementById("ch").parentNode);
+(function(){var el=document.getElementById("p-step"),x0=null,y0=0;el.addEventListener("touchstart",function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+ el.addEventListener("touchend",function(e){if(x0==null||!sel)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){stop();pick(sel+(dx<0?1:-1))}},{passive:true})})();
+var timer=null,PER=9000,pb=document.getElementById("playbtn"),bar=document.getElementById("playbar");
+function stop(){if(timer){clearTimeout(timer);timer=null}pb.setAttribute("aria-pressed","false");pb.innerHTML="▶ Показать по шагам";bar.style.transition="none";bar.style.width="0"}
+function tick(){if(sel>=11){stop();return}pick(sel+1);bar.style.transition="none";bar.style.width="0";void bar.offsetWidth;bar.style.transition="width "+PER+"ms linear";bar.style.width="100%";timer=setTimeout(tick,PER)}
+pb.addEventListener("click",function(){if(timer){stop();return}if(sel>=11)pick(0);pb.setAttribute("aria-pressed","true");pb.innerHTML="❚❚ Пауза";tick()});
+document.getElementById("phc").addEventListener("click",stop,true);document.getElementById("p-step").addEventListener("click",function(e){if(e.target.closest("button,tr"))stop()},true);
+document.querySelectorAll("#brief button").forEach(function(b){b.addEventListener("click",function(){stop();pick(+b.dataset.n);if(small)document.querySelector(".left").scrollIntoView({behavior:"smooth"})})});
 })();
 </script></body></html>
