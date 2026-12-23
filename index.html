@@ -9,7 +9,7 @@
 <meta property="og:image" content="https://pocepochke.github.io/gold/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:site_name" content="По цепочке"><meta property="og:locale" content="ru_RU">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://pocepochke.github.io/gold/preview.png">
-<meta name="theme-color" content="#0a1424">
+<meta name="theme-color" content="#f4f1e8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -245,6 +245,46 @@ footer{color:#8fa0b8}
  .ov td:last-child{font-size:12.5px}
  footer{font-size:12px}
 }
+
+/* ===== светлая тема ===== */
+:root{--bt:#fff}
+html{background:#f4f1e8}
+body{color:#101a2b;background:
+ radial-gradient(900px 380px at 8% -10%,rgba(243,184,52,.22),transparent 62%),
+ radial-gradient(700px 340px at 100% 0%,rgba(243,184,52,.12),transparent 60%),
+ repeating-linear-gradient(0deg,rgba(16,26,43,.035) 0 1px,transparent 1px 92px),
+ repeating-linear-gradient(90deg,rgba(16,26,43,.035) 0 1px,transparent 1px 148px),
+ linear-gradient(180deg,#faf8f1,#f1ede2 60%);background-attachment:fixed}
+h1{color:#101a2b}h1 em{color:#c08a12}
+.brand{color:#b07d0c}.brand i,.brand i:after{border-color:#d9a21b}.brand span{color:#6b7383}.brand a:hover{color:#b07d0c}
+.lead{color:#4d5666}.lead small{color:#7a8291}
+footer{color:#6b7383}footer a{color:#a07a12}
+.lb,#brief>.lb{color:#8a8372}
+#brief button{background:#fff;border:1px solid #e4dfd0;color:#2a3342;box-shadow:0 2px 10px rgba(16,26,43,.05)}
+#brief button:hover{background:#fffaf0;border-color:#e0b64a}
+#brief b{color:#101a2b}#brief span{color:#5b6474}
+.card{box-shadow:0 10px 34px rgba(16,26,43,.10),0 0 0 1px #e6e0d0}
+.left .card{--surface:#fff;--ink:#101a2b;--muted:#5b6474;--line:#e6e1d5;--up:#1f9460;--dn:#d8402f;--line2:#2a6fd6;--mg:#7a3fd1;--eq:#d0660a;--fd:#0b7f86;--gold:#c08a12;--b1:#fdf3d2;--b2:#fde6e1;--b3:#e2f3e9;--b4:#e4ecfa;background:#fff;color:#101a2b;box-shadow:0 10px 34px rgba(16,26,43,.10),0 0 0 1px #e6e0d0}
+.left .win{color:#a07a12;border-bottom:1px solid #ece7da}
+.right .win{color:#a07a12}
+.stepper button{border:1px solid #ddd7c8;background:#fff;color:#2a3342}
+.stepper button:hover{background:#fffaf0;border-color:#e0b64a}
+.stepper button i{background:#eef0f3;color:#101a2b}
+.stepper button.u i{background:#dff1e6;color:#157a4c}.stepper button.d i{background:#fde3de;color:#c13423}
+.stepper button.all{border-color:#e0b64a;color:#a07a12}
+.stepper button[aria-pressed="true"]{background:#101a2b;border-color:#101a2b;color:#fff}
+.stepper button[aria-pressed="true"] i{background:var(--au);color:#101a2b}
+.seg{border:1px solid #ddd7c8}
+.seg button{border-right:1px solid #e6e1d5;color:#3a4352}
+.seg button:hover{background:#faf6ea}
+.seg button[aria-pressed="true"]{background:#101a2b;color:var(--au)}
+.left .lg{color:#5b6474}
+.left .lg i{color:#fff!important}
+.left .lg span:last-child i{color:var(--line2)!important;background:transparent!important}
+#tip{background:#101a2b;color:#f4f1e8;box-shadow:0 14px 40px rgba(16,26,43,.35)}
+#tip b{color:var(--au)}
+.mgt{border-top-color:rgba(255,255,255,.18)}
+#playbtn[aria-pressed="true"]{background:#101a2b;color:var(--au)}
 @font-face{font-family:"Oswald";src:url("fonts/Oswald.ttf") format("truetype");font-weight:200 700;font-display:swap}
 .pane h4{font:600 12px var(--display);letter-spacing:.14em;text-transform:uppercase;color:#a07a12;margin:18px 0 8px}
 .dl2,.lk{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:14.5px;line-height:1.5}
@@ -464,7 +504,7 @@ function draw(){
  W.forEach(function(w){var o=w[1],h=w[2],l=w[3],c=w[4],col=c>=o?"var(--up)":"var(--dn)",cx=x(w[0]);el("line",{x1:cx,y1:y(h),x2:cx,y2:y(l),stroke:col,"stroke-width":per<4?0.9:1.1});el("rect",{x:cx-bw/2,y:y(Math.max(o,c)),width:bw,height:Math.max(1.5,Math.abs(y(o)-y(c))),fill:col,rx:per<4?0:.8})});
  BD.forEach(function(b){if(!inn(b.d)||tiny)return;var w=null;D.forEach(function(q){if(q[0]==b.d)w=q});if(!w)return;var r=wide?7:9.5,px=x(b.d),e0=b.s>0?y(w[3])+2:y(w[2])-2,py=b.s>0?y(w[3])+b.o:y(w[2])-b.o;
   el("line",{x1:px,y1:e0,x2:px,y2:py,stroke:"var(--"+b.c+")","stroke-width":1.5});el("circle",{cx:px,cy:py,r:r,fill:"var(--"+b.c+")",stroke:"var(--surface)","stroke-width":wide?1.5:2});
-  el("text",{x:px,y:py+(wide?3.2:4),"text-anchor":"middle",style:"fill:#0c182b;font-size:"+(wide?8.5:11)+"px;font-weight:800"},b.l)});
+  el("text",{x:px,y:py+(wide?3.2:4),"text-anchor":"middle",style:"fill:var(--bt);font-size:"+(wide?8.5:11)+"px;font-weight:800"},b.l)});
  LAB.forEach(function(q){var d=dn(q[0]);if(!inn(d))return;if(tiny&&q[2]!="5 586"&&q[2]!="3 425")return;var w=null;D.forEach(function(k){if(k[0]==d)w=k});el("text",{x:x(d)+q[4],y:y(w[q[1]])+q[5],"text-anchor":q[3],"class":"t b"},q[2])});
  var ms=months(A,Z),lastm=-99;ms.forEach(function(m,i){el("line",{x1:x(m[0]),y1:pB,x2:x(m[0]),y2:pB+6,stroke:"var(--muted)"});if(x(m[0])<R-30&&x(m[0])-lastm>(small?44:30)&&(lastm=x(m[0])+((m[1]==0||i==0)?28:0),true))el("text",{x:x(m[0])+5,y:pB+18,"class":"m"},MS[m[1]]+((m[1]==0||i==0)?" "+m[2]:""))});
  var bottom=pB;
@@ -472,7 +512,7 @@ function draw(){
   el("text",{x:8,y:q.title,"class":"t b"},small?"Реальная доходность, % · ФРС":"Реальная доходность 10-летних облигаций США, %  ·  заседания и протоколы ФРС");
   var rs=(rh-rl)>0.85?0.4:(rh-rl)>0.45?0.2:0.1;for(var k=Math.ceil(rl*10/(rs*10))*rs*10;k<rh*10-0.01;k+=rs*10){var t=k/10;if(t<=rl+0.01)continue;el("line",{x1:L,y1:ry(t),x2:R,y2:ry(t),stroke:"var(--line)"});el("text",{x:L-8,y:ry(t)+4,"text-anchor":"end","class":"m"},t.toFixed(1).replace(".",","))}
   FED.forEach(function(f){if(!inn(f.d))return;var fx=x(f.d),r=tiny?4:wide?6.5:9;el("line",{x1:fx,y1:q.t-6,x2:fx,y2:q.b,stroke:"var(--line2)","stroke-width":1.2,"stroke-dasharray":f.k=="П"?"3 4":"none",opacity:.7});
-   el("circle",{cx:fx,cy:q.t-6,r:r,fill:f.k=="З"?"var(--line2)":"var(--surface)",stroke:"var(--line2)","stroke-width":1.8});el("text",{x:fx,y:q.t-6+(wide?3:4),"text-anchor":"middle",style:"font-size:"+(wide?8:10.5)+"px;font-weight:800;fill:"+(f.k=="З"?"#0c182b":"var(--line2)")},tiny?"":f.k)});
+   el("circle",{cx:fx,cy:q.t-6,r:r,fill:f.k=="З"?"var(--line2)":"var(--surface)",stroke:"var(--line2)","stroke-width":1.8});el("text",{x:fx,y:q.t-6+(wide?3:4),"text-anchor":"middle",style:"font-size:"+(wide?8:10.5)+"px;font-weight:800;fill:"+(f.k=="З"?"var(--bt)":"var(--line2)")},tiny?"":f.k)});
   var d="";V.forEach(function(r,i){d+=(i?"L":"M")+x(r[0]).toFixed(1)+" "+ry(r[1]).toFixed(1)});el("path",{d:d,fill:"none",stroke:"var(--line2)","stroke-width":2.2});
   RYL.forEach(function(z){var dd=dn(z[0]);if(!inn(dd))return;var r=RYM[dd];el("circle",{cx:x(dd),cy:ry(r),r:3.5,fill:"var(--line2)",stroke:"var(--surface)","stroke-width":1.5});el("text",{x:x(dd)+(z[1]=="end"?-7:7),y:ry(r)+(z[2]>0?14:-6),"text-anchor":z[1],"class":"m b"},r.toFixed(2).replace(".",",")+"%")});
   bottom=q.b}
