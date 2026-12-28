@@ -12,6 +12,8 @@ new.json:
 """
 import sys, re, json, datetime as dt
 
+# Данные лежат в двух страницах: открытой и полной. Обновляются обе.
+FILES = ["index.html", "razbor-w43vmezn8z/index.html"]
 BASE = dt.date(2025, 12, 15)
 MN = ["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"]
 def dn(iso): return (dt.date.fromisoformat(iso) - BASE).days
@@ -21,7 +23,7 @@ def main():
     if len(sys.argv) < 2: die("нужен путь к new.json")
     new = json.load(open(sys.argv[1], encoding="utf-8"))
     write = "--write" in sys.argv
-    path = "index.html"
+    path = FILES[0]
     s = open(path, encoding="utf-8").read()
     m = re.search(r"var D=(\[\[.*?\]\]),RY=(\[\[.*?\]\]),COT=(\[\[.*?\]\]);", s)
     if not m: die("не нашёл блок данных в index.html")
@@ -66,10 +68,18 @@ def main():
     print("добавлено:", added, "| последний день цены:", (BASE + dt.timedelta(days=D[-1][0])).isoformat(), "закрытие", D[-1][4])
     if not any(added.values()): print("новых данных нет, файл не меняю"); return
     block = "var D=" + json.dumps(D) + ",RY=" + json.dumps(RY) + ",COT=" + json.dumps(COT, ensure_ascii=False) + ";"
-    s2 = s[:m.start()] + block + s[m.end():]
-    if len(s2) < len(s): die("файл стал короче — что-то не так")
+    out = {}
+    for f in FILES:
+        t = open(f, encoding="utf-8").read()
+        mm = re.search(r"var D=(\[\[.*?\]\]),RY=(\[\[.*?\]\]),COT=(\[\[.*?\]\]);", t)
+        if not mm: die("не нашёл блок данных в " + f)
+        if mm.group(0) != m.group(0): die("данные в " + f + " отличаются от " + FILES[0] + " — остановитесь и сообщите")
+        t2 = t[:mm.start()] + block + t[mm.end():]
+        if len(t2) < len(t): die("файл стал короче — что-то не так: " + f)
+        out[f] = t2
     if write:
-        open(path, "w", encoding="utf-8").write(s2); print("index.html записан")
+        for f, t2 in out.items():
+            open(f, "w", encoding="utf-8").write(t2); print(f, "записан")
     else:
         print("проверка пройдена; для записи добавьте --write")
 
